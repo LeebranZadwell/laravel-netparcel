@@ -1,0 +1,70 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "leebranzadwell/laravel-netparcel",
+    "description": "netParcel JSON API client for Laravel: rates (courier and LTL), labels, order lookups and cancellations.",
+    "keywords": [
+        "laravel",
+        "netparcel",
+        "shipping",
+        "ltl",
+        "freight"
+    ],
+    "homepage": "https://github.com/LeebranZadwell/laravel-netparcel",
+    "type": "library",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Levon Zadravec-Powell",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "guzzlehttp/guzzle": "^7.8",
+        "illuminate/cache": "^11.0|^12.0",
+        "illuminate/contracts": "^11.0|^12.0",
+        "illuminate/http": "^11.0|^12.0",
+        "illuminate/support": "^11.0|^12.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.13",
+        "orchestra/testbench": "^9.0|^10.0",
+        "phpmd/phpmd": "^2.15",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "LeebranZadwell\\Netparcel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LeebranZadwell\\Netparcel\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "mess": "phpmd src text phpmd.xml",
+        "qa": [
+            "@analyse",
+            "@mess"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LeebranZadwell\\Netparcel\\NetparcelServiceProvider"
+            ],
+            "aliases": {
+                "Netparcel": "LeebranZadwell\\Netparcel\\Facades\\Netparcel"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

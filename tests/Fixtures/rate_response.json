@@ -1,0 +1,7 @@
+{
+    "rates": [
+        {"min_delivery_date": "2026-12-16 11:29:00", "service_name": "UPS Standard", "service_code": "204", "max_delivery_date": "2026-12-17 11:29:00", "total_price": "34.00", "currency": "CAD", "tarriff_price": "204.49", "mode": 2, "transit_days": 3},
+        {"min_delivery_date": "2026-12-15 11:29:00", "service_name": "UPS Express", "service_code": "200", "max_delivery_date": "2026-12-15 11:29:00", "total_price": "77.00", "currency": "CAD", "tariff_price": "120.00", "mode": 1, "transit_days": 1},
+        {"min_delivery_date": "2026-12-17 11:29:00", "service_name": "Loomis Domestic Ground", "service_code": "400", "max_delivery_date": "2026-12-18 11:29:00", "total_price": "41.00", "currency": "CAD", "mode": "2"}
+    ]
+}

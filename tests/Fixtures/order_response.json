@@ -1,0 +1,17 @@
+{
+    "order": {
+        "charges": [
+            {"charge_name": "Fuel", "charge_code": "FSC", "charge_amount": 2.93},
+            {"charge_name": "Freight", "charge_code": "FRT", "charge_amount": 36.57}
+        ],
+        "master_tracking_num": "1Z300V1X6832744762",
+        "total_price": 39.5,
+        "documents": [{"document_name": "labels", "base64_encoded_string": ""}],
+        "service_name": "UPS Standard",
+        "service_code": "204",
+        "currency": "CAD",
+        "order_id": 453937,
+        "tracking_url": "http://wwwapps.ups.com/etracking/tracking.cgi?InquiryNumber=1Z300V1X6832744762",
+        "status": {"status_name": "IN TRANSIT"}
+    }
+}

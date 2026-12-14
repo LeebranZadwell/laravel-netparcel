@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- Laravel 13 support (`illuminate/*` ^13, Testbench ^11).
+- Laravel 13 support (`illuminate/*` ^13, Guzzle ^8, Testbench ^11).
 - Laravel package for the netParcel JSON API (developer guide v1.9), extracted from
   projecttool's `NetparcelHelper`.
 - `Netparcel` client and facade: `rate()`, `ship()`, `order()`, `cancel()` and `send()`.

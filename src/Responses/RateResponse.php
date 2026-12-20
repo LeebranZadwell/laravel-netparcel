@@ -34,15 +34,16 @@ class RateResponse
 
     /**
      * The cheapest rate, optionally limited to one mode (Rate::MODE_*) and to rates that arrive
-     * within $maxTransitDays. Rates without transit_days are kept, because Netparcel doesn't
-     * always send it. Prices are compared after $exchangeRates (see Rate::convertedPrice()).
+     * within $maxTransitDays. With a limit, rates without transit_days are left out, since
+     * nothing says they arrive in time. Prices are compared after $exchangeRates (see
+     * Rate::convertedPrice()).
      *
      * @param  array<string, float|int>  $exchangeRates
      */
     public function cheapest(?int $mode = null, ?int $maxTransitDays = null, array $exchangeRates = []): ?Rate
     {
         $rates = array_filter($this->rates(), fn (Rate $rate) => (is_null($mode) || $rate->mode() === $mode)
-            && (is_null($maxTransitDays) || is_null($rate->transitDays()) || $rate->transitDays() <= $maxTransitDays));
+            && (is_null($maxTransitDays) || ($rate->transitDays() ?? PHP_INT_MAX) <= $maxTransitDays));
 
         usort($rates, fn (Rate $one, Rate $two) => $one->convertedPrice($exchangeRates) <=> $two->convertedPrice($exchangeRates));
 

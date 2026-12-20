@@ -53,7 +53,8 @@ class ResponsesTest extends TestCase
 
         $unknown = new RateResponse(['rates' => [['service_code' => 'unknown', 'total_price' => 5, 'mode' => 1]]]);
 
-        $this->assertSame('unknown', $unknown->cheapest(Rate::MODE_EXPRESS, 2)?->serviceCode(), 'Rates without transit_days are kept.');
+        $this->assertNull($unknown->cheapest(Rate::MODE_EXPRESS, 2), 'Rates without transit_days can\'t meet a limit.');
+        $this->assertSame('unknown', $unknown->cheapest(Rate::MODE_EXPRESS)?->serviceCode());
     }
 
     public function test_cheapest_rate_compares_converted_prices(): void

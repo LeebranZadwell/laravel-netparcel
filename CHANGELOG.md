@@ -4,7 +4,8 @@
 
 ### Added
 - `RateResponse::cheapest()` takes `$maxTransitDays` and `$exchangeRates`, so callers can pick
-  the cheapest quick rate across currencies. Rates without `transit_days` still count.
+  the cheapest quick rate across currencies. With a limit, rates without `transit_days` are
+  left out.
 - `RateResponse::without($serviceNames)` drops services by name.
 - `Rate::convertedPrice($exchangeRates)` for comparing prices in one currency.
 - Laravel 13 support (`illuminate/*` ^13, Guzzle ^8, Testbench ^11).

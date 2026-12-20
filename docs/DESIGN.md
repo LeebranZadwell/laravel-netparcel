@@ -133,8 +133,9 @@ projecttool's estimates picked the cheapest ground and quick express rates by ha
 USD and CAD prices with the estimate's exchange rate. That selection is generic, so
 `RateResponse::cheapest()` now takes a transit day limit and exchange rates, and `without()`
 drops unwanted services. Markups, brokerage, storage and the exchange rate itself stay in the
-app. A rate without `transit_days` passes the limit, because the guide doesn't document the
-field and dropping those rates could leave an estimate with no express price at all.
+app. A rate without `transit_days` fails a transit day limit: nothing says it arrives in time,
+so it can't back a two-day price. The guide doesn't document the field, so a limit may leave
+no rate at all.
 
 ### 2026-12-14: Thin package, app logic stays in the app
 

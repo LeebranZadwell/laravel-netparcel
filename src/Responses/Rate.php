@@ -54,6 +54,18 @@ class Rate
         return is_numeric($price) ? (float) $price : null;
     }
 
+    /**
+     * The total price in a common currency, for comparing rates quoted in different currencies.
+     * $exchangeRates maps a currency to what one unit of it is worth in the common currency,
+     * such as ['USD' => 1.37] to compare in CAD. Currencies not listed count at 1.
+     *
+     * @param  array<string, float|int>  $exchangeRates
+     */
+    public function convertedPrice(array $exchangeRates = []): float
+    {
+        return $this->totalPrice() * (float) ($exchangeRates[$this->currency()] ?? 1);
+    }
+
     public function currency(): string
     {
         return strtoupper((string) ($this->attributes['currency'] ?? 'CAD'));

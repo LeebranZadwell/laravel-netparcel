@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- `RateResponse::cheapest()` takes `$maxTransitDays` and `$exchangeRates`, so callers can pick
+  the cheapest quick rate across currencies. With a limit, rates without `transit_days` are
+  left out.
+- `RateResponse::without($serviceNames)` drops services by name.
+- `Rate::convertedPrice($exchangeRates)` for comparing prices in one currency.
 - Laravel 13 support (`illuminate/*` ^13, Guzzle ^8, Testbench ^11).
 - Laravel package for the netParcel JSON API (developer guide v1.9), extracted from
   projecttool's `NetparcelHelper`.

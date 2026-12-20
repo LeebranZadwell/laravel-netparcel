@@ -4,7 +4,7 @@ Instructions for Claude when working in this repository.
 
 ## What this is
 - `leebranzadwell/laravel-netparcel`: a **Laravel package** (not an application) for the netParcel JSON API: rates (courier and LTL), shipments and labels, order lookups and cancellations.
-- Namespace `LeebranZadwell\Netparcel`. Supports PHP 8.2+ and Laravel 11 and 12.
+- Namespace `LeebranZadwell\Netparcel`. Supports PHP 8.2+ and Laravel 11, 12 and 13.
 - Extracted from projecttool's `App\Helpers\NetparcelHelper`. The API reference is the netParcel JSON API Developer Guide v1.9.
 - Design notes and decisions live in `docs/DESIGN.md`. Add a dated entry under "Decisions" for any notable choice.
 
